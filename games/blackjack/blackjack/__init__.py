@@ -132,7 +132,7 @@ def main():
             row = ('    '.join(parts))
             out.append(_at(ax, 21) + row)
 
-        hint = 'LEFT/RIGHT: select   A/ENTER: confirm   H: quit'
+        hint = 'LEFT/RIGHT: select   A/ENTER: confirm'
         out.append(_at((W - len(hint)) // 2, 23) + term.dim + hint + term.normal)
 
         print(''.join(out), end='', flush=True)
