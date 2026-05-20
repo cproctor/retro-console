@@ -54,6 +54,7 @@ def main():
     left_key = os.environ.get('RETRO_KEY_LEFT', 'KEY_LEFT')
     right_key = os.environ.get('RETRO_KEY_RIGHT', 'KEY_RIGHT')
     confirm_key = os.environ.get('RETRO_KEY_A', 'z')
+    quit_key = os.environ.get('RETRO_KEY_H', 'f')
 
     cash = 100
     peak = 100
@@ -131,7 +132,7 @@ def main():
             row = ('    '.join(parts))
             out.append(_at(ax, 21) + row)
 
-        hint = 'LEFT/RIGHT: select   A/ENTER: confirm   Q: quit'
+        hint = 'LEFT/RIGHT: select   A/ENTER: confirm   H: quit'
         out.append(_at((W - len(hint)) // 2, 23) + term.dim + hint + term.normal)
 
         print(''.join(out), end='', flush=True)
@@ -163,7 +164,7 @@ def main():
                 selected = (selected + 1) % len(actions)
             elif k in (confirm_key, 'KEY_ENTER', '\n', '\r', ' '):
                 return actions[selected]
-            elif k in ('q', 'Q', 'KEY_ESCAPE'):
+            elif k in (quit_key, 'KEY_ESCAPE'):
                 return 'QUIT'
 
     # ── main game loop ──────────────────────────────────────────────────
