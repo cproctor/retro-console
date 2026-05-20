@@ -198,6 +198,7 @@ class GameSelectScreen(Screen):
         # Restore terminal state after subprocess (game's blessed context emits show-cursor on exit)
         print(self.terminal.normal + self.terminal.hide_cursor, end='', flush=True)
         print(self.terminal.home + self.terminal.clear)
+        self.input_handler.flush_input()
 
         # Refresh game data from database
         self.app.refresh_games()

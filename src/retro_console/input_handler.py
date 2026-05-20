@@ -62,6 +62,12 @@ class InputHandler:
             if allowed_keys is None or logical_key in allowed_keys:
                 return logical_key
 
+    def flush_input(self):
+        """Drain any buffered key presses."""
+        with self.terminal.cbreak():
+            while self.terminal.inkey(timeout=0):
+                pass
+
     def is_debug_key(self, raw_key):
         """Check if the given key is the debug key."""
         return raw_key == settings.DEBUG_KEY
