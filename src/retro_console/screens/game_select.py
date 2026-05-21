@@ -189,6 +189,7 @@ class GameSelectScreen(Screen):
     def _play_selected_game(self):
         """Play the selected game and handle the result."""
         game = self.games[self.selected_index]
+        game_id = game.id
 
         self.clear()
         self.center_text(f"Starting {game.name}...", self.height // 2)
@@ -203,7 +204,10 @@ class GameSelectScreen(Screen):
         # Refresh game data from database
         self.app.refresh_games()
         self.games = self.app.games
-        self.app.selected_game_index = self.selected_index
+
+        # Locate the played game by ID since the refreshed list order may differ
+        new_index = next((i for i, g in enumerate(self.games) if g.id == game_id), self.selected_index)
+        self.app.selected_game_index = new_index
 
         if score is not None and game.is_high_score(score):
             # Store for high score entry

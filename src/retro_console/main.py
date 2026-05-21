@@ -143,7 +143,7 @@ class RetroConsoleApp:
     def refresh_games(self):
         """Refresh game data from database."""
         self.session.expire_all()
-        self.games = self.session.query(Game).all()
+        self.games = self.session.query(Game).order_by(Game.name).all()
 
     def run_debug_mode(self):
         """Run debug mode."""
