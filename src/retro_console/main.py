@@ -121,7 +121,7 @@ class RetroConsoleApp:
 
         if valid_games:
             self._status(f"Found {len(valid_games)} valid game(s)")
-            self.games = register_games(valid_games, self.session)
+            self.games = sorted(register_games(valid_games, self.session), key=lambda g: g.name)
         else:
             self._status("No valid games found")
             self.log.warning("no_valid_games_found")
