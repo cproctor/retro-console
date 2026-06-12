@@ -1,0 +1,23 @@
+[project]
+name = "tron"
+version = "1.0.0"
+description = "This is like a V.S. snake game. Needs two players. P1 is blue and P2 is red."
+authors = [{ name = "Benjamin Potocki", email = "wpotocki@lockportschools.net" }]
+requires-python = ">=3.10,<4.0"
+license = { text = "MIT" }
+dependencies = ["retro-games==2.2.0"]
+
+[project.scripts]
+play = "tron:main"
+
+[tool.retro]
+name = "Tron"
+author = "Benjamin Potocki"
+description = "Two-player light-bike battle. Don't crash into the walls or either trail."
+instructions = "P1 (blue): WASD to steer. P2 (red): 2/4/6/8 on the numpad to steer."
+result_file = "result.json"
+log_file = "game.log"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
