@@ -73,10 +73,15 @@ class SnakeHead:
             "KEY_UP":    (self.UP,    '^'),
             "KEY_LEFT":  (self.LEFT,  '<'),
             "KEY_DOWN":  (self.DOWN,  'v'),
+            "d": (self.RIGHT, '>'),
+            "w": (self.UP,    '^'),
+            "a": (self.LEFT,  '<'),
+            "s": (self.DOWN,  'v'),
         }
-        if keystroke.name not in key_map:
+        key = keystroke.name or str(keystroke)
+        if key not in key_map:
             return
-        new_direction, new_character = key_map[keystroke.name]
+        new_direction, new_character = key_map[key]
         x, y = self.position
         dx, dy = new_direction
         if self.next_segment and self.next_segment.position == (x + dx, y + dy):

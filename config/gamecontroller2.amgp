@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gamecontroller configversion="19" appversion="3.5.0">
+    <!--The SDL name for a joystick is included for informational purposes only.-->
+    <sdlname>USB gamepad</sdlname>
+    <!--The Unique ID for a joystick is included for informational purposes only.
+        This profile is intended for the SECOND controller (player 2). If
+        antimicrox doesn't apply it to the right controller automatically,
+        open antimicrox, select the player-2 controller, load this profile,
+        and re-save it so its uniqueID matches the actual hardware.-->
+    <uniqueID>0300457e7900000006000000100100001216</uniqueID>
+    <stickAxisAssociation index="1" xAxis="1" yAxis="2"/>
+    <stickAxisAssociation index="2" xAxis="3" yAxis="4"/>
+    <vdpadButtonAssociations index="1">
+        <vdpadButtonAssociation axis="0" button="12" direction="1"/>
+        <vdpadButtonAssociation axis="0" button="13" direction="4"/>
+        <vdpadButtonAssociation axis="0" button="14" direction="8"/>
+        <vdpadButtonAssociation axis="0" button="15" direction="2"/>
+    </vdpadButtonAssociations>
+    <names>
+        <controlstickname index="1">Stick 1</controlstickname>
+        <controlstickname index="2">Stick 2</controlstickname>
+    </names>
+    <sets>
+        <set index="1">
+            <stick index="1">
+                <!-- Down: numpad 2 -->
+                <stickbutton index="5">
+                    <slots>
+                        <slot>
+                            <code>0x32</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <!-- Right: numpad 6 -->
+                <stickbutton index="3">
+                    <slots>
+                        <slot>
+                            <code>0x36</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <!-- Up: numpad 8 -->
+                <stickbutton index="1">
+                    <slots>
+                        <slot>
+                            <code>0x38</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <!-- Left: numpad 4 -->
+                <stickbutton index="7">
+                    <slots>
+                        <slot>
+                            <code>0x34</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+            </stick>
+            <trigger index="5">
+                <throttle>positivehalf</throttle>
+            </trigger>
+            <trigger index="6">
+                <throttle>positivehalf</throttle>
+            </trigger>
+        </set>
+    </sets>
+</gamecontroller>

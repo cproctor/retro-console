@@ -52,12 +52,12 @@ class Catcher:
     def handle_keystroke(self, keystroke, game):
         x, y = self.position
         width, height = game.board_size
-        if keystroke.name == "KEY_LEFT":
+        if keystroke.name == "KEY_LEFT" or str(keystroke) == "a":
             new_x = max(0, x - 3)
             self.position = (new_x, y)
             self.update_piece_positions()
             self.check_fruit_collisions(game)
-        if keystroke.name == "KEY_RIGHT":
+        if keystroke.name == "KEY_RIGHT" or str(keystroke) == "d":
             new_x = min(width - self.width, x + 3)
             self.position = (new_x, y)
             self.update_piece_positions()

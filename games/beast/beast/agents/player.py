@@ -2,6 +2,10 @@ import os
 from beast.helpers import add, get_occupant
 
 direction_vectors = {
+    "KEY_RIGHT": (1, 0),
+    "KEY_UP": (0, -1),
+    "KEY_LEFT": (-1, 0),
+    "KEY_DOWN": (0, 1),
     os.environ.get("RETRO_KEY_RIGHT", "KEY_RIGHT"): (1, 0),
     os.environ.get("RETRO_KEY_UP", "KEY_UP"): (0, -1),
     os.environ.get("RETRO_KEY_LEFT", "KEY_LEFT"): (-1, 0),

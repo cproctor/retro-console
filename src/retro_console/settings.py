@@ -57,21 +57,28 @@ FLUIDSYNTH_AUDIO_DRIVER: str | None = _find_audio_driver()
 SOUNDS_DIRS: list[Path] = [Path("sounds")]
 
 # Key mapping: logical button names to keyboard key names
+# Joystick 1 (player 1): directions arrive as WASD characters.
 KEY_MAPPING = {
     # Joystick directions
-    "UP": "KEY_UP",
-    "LEFT": "KEY_LEFT",
-    "DOWN": "KEY_DOWN",
-    "RIGHT": "KEY_RIGHT",
+    "UP": "w",
+    "LEFT": "a",
+    "DOWN": "s",
+    "RIGHT": "d",
     # Action buttons
     "A": "z",
     "B": "x",
     "C": "c",
     "D": "v",
-    "E": "a",
-    "F": "s",
-    "G": "d",
     "H": "f",
+}
+
+# Joystick 2 (player 2, used by two-player games like Tron): directions
+# arrive as numeric keypad characters.
+P2_KEY_MAPPING = {
+    "UP": "8",
+    "LEFT": "4",
+    "DOWN": "2",
+    "RIGHT": "6",
 }
 
 # Reverse mapping for quick lookup

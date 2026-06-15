@@ -239,6 +239,8 @@ def run_game(game, session=None, sound_manager: "SoundManager | None" = None):
     env.pop("VIRTUAL_ENV_PROMPT", None)
     for logical, physical in settings.KEY_MAPPING.items():
         env[f"RETRO_KEY_{logical}"] = physical
+    for logical, physical in settings.P2_KEY_MAPPING.items():
+        env[f"RETRO_KEY_P2_{logical}"] = physical
 
     if sound_manager is not None:
         sound_manager.play("start_game")

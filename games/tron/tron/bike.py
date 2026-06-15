@@ -29,9 +29,9 @@ class Bike:
         self.direction = start_direction
         self.name = f"Bike {player_number}"
         if self.player_number == 1:
-            self.color = "bright_blue"
+            self.color = "blue"
         else:
-            self.color = "bright_red"
+            self.color = "red"
 
         if start_direction == self.RIGHT: self.character = '>'
         elif start_direction == self.LEFT: self.character = '<'

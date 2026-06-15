@@ -14,7 +14,7 @@ play = "flappy:main"
 name = "Flappy Bird"
 author = "Brendan Lopez"
 description = "Flap between the pipes and rack up points without crashing."
-instructions = "Press UP to flap. Avoid the pipes and the ground."
+instructions = "Press UP or W to flap. Avoid the pipes and the ground."
 result_file = "result.json"
 log_file = "game.log"
 

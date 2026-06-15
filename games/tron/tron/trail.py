@@ -24,9 +24,9 @@ class TrailSegment:
         self.name = f"P{player_number} Trail segment {segment_id}"
         self.position = position
         if self.player_number == 1:
-            self.color = "bright_blue"
+            self.color = "blue"
         else:
-            self.color = "bright_red"
+            self.color = "red"
 
     def move(self, new_position, game, growing=False):
         """When the Bike moves, it sets off a chain reaction, moving all its

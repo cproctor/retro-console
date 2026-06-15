@@ -6,7 +6,7 @@ PartOf=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=antimicrox --profile /opt/retro-console/config/gamecontroller.amgp --hidden
+ExecStart=antimicrox --profile /opt/retro-console/config/gamecontroller.amgp --profile /opt/retro-console/config/gamecontroller2.amgp --hidden
 Restart=on-failure
 RestartSec=3
 

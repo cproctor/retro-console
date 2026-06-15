@@ -18,7 +18,7 @@ class Flappy:
         self.color = "yellow"
 
     def handle_keystroke(self, keystroke, game):
-        if keystroke.name == "KEY_UP" or keystroke.name == "KEY_SPACE":
+        if keystroke.name == "KEY_UP" or keystroke.name == "KEY_SPACE" or str(keystroke) == "w":
             self.velocity = -2  # Flap up
 
     def play_turn(self, game):

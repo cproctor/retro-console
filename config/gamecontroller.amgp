@@ -22,7 +22,7 @@
                 <stickbutton index="5">
                     <slots>
                         <slot>
-                            <code>0x1000015</code>
+                            <code>0x53</code>
                             <mode>keyboard</mode>
                         </slot>
                     </slots>
@@ -30,7 +30,7 @@
                 <stickbutton index="3">
                     <slots>
                         <slot>
-                            <code>0x1000014</code>
+                            <code>0x44</code>
                             <mode>keyboard</mode>
                         </slot>
                     </slots>
@@ -38,7 +38,7 @@
                 <stickbutton index="1">
                     <slots>
                         <slot>
-                            <code>0x1000013</code>
+                            <code>0x57</code>
                             <mode>keyboard</mode>
                         </slot>
                     </slots>
@@ -46,7 +46,7 @@
                 <stickbutton index="7">
                     <slots>
                         <slot>
-                            <code>0x1000012</code>
+                            <code>0x41</code>
                             <mode>keyboard</mode>
                         </slot>
                     </slots>

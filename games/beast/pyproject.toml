@@ -14,7 +14,7 @@ play = "beast:main"
 name = "Beast"
 author = "Chris"
 description = "Push blocks to squish the beasties. Don't let them catch you!"
-instructions = "Use the arrow keys to push blocks. Squish beasts between blocks."
+instructions = "Use the joystick (or arrow keys/WASD) to push blocks. Squish beasts between blocks."
 result_file = "result.json"
 log_file = "game.log"
 
