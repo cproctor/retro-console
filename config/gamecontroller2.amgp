@@ -3,11 +3,8 @@
     <!--The SDL name for a joystick is included for informational purposes only.-->
     <sdlname>USB gamepad</sdlname>
     <!--The Unique ID for a joystick is included for informational purposes only.
-        This profile is intended for the SECOND controller (player 2). If
-        antimicrox doesn't apply it to the right controller automatically,
-        open antimicrox, select the player-2 controller, load this profile,
-        and re-save it so its uniqueID matches the actual hardware.-->
-    <uniqueID>0300457e7900000006000000100100001216</uniqueID>
+        This profile is intended for the SECOND controller (player 2).-->
+    <uniqueID>0300457e7900000006000000100100001218</uniqueID>
     <stickAxisAssociation index="1" xAxis="1" yAxis="2"/>
     <stickAxisAssociation index="2" xAxis="3" yAxis="4"/>
     <vdpadButtonAssociations index="1">
