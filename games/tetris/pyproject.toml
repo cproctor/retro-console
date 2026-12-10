@@ -1,0 +1,22 @@
+[project]
+name = "tetris"
+version = "0.1.0"
+description = "Classic block-stacking puzzle game"
+requires-python = ">=3.10,<4.0"
+dependencies = [
+    "blessed>=1.20.0",
+]
+
+[project.scripts]
+play = "tetris:main"
+
+[tool.retro]
+name = "Tetris"
+author = "Claude"
+description = "Stack falling blocks and clear lines to score points."
+instructions = "Left/Right: move  Up: rotate  Down: soft drop  A: hard drop"
+result_file = "result.json"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
