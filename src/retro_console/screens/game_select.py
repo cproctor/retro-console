@@ -193,6 +193,7 @@ class GameSelectScreen(Screen):
     def _play_selected_game(self):
         """Play the selected game and handle the result."""
         game = self.games[self.selected_index]
+        game_id = game.id
 
         self.clear()
         self.center_text(f"Starting {game.name}...", self.height // 2)
@@ -202,11 +203,15 @@ class GameSelectScreen(Screen):
         # Restore terminal state after subprocess (game's blessed context emits show-cursor on exit)
         print(self.terminal.normal + self.terminal.hide_cursor, end='', flush=True)
         print(self.terminal.home + self.terminal.clear)
+        self.input_handler.flush_input()
 
         # Refresh game data from database
         self.app.refresh_games()
         self.games = self.app.games
-        self.app.selected_game_index = self.selected_index
+
+        # Locate the played game by ID since the refreshed list order may differ
+        new_index = next((i for i, g in enumerate(self.games) if g.id == game_id), self.selected_index)
+        self.app.selected_game_index = new_index
 
         if score is not None and game.is_high_score(score):
             # Store for high score entry; default winner to player 1 if not specified

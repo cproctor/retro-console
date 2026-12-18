@@ -40,6 +40,12 @@ class InputHandler:
         logical_key = self._key_to_logical.get(raw_key)
         return (raw_key, logical_key)
 
+    def flush_input(self):
+        """Drain any buffered key presses."""
+        with self.terminal.cbreak():
+            while self.terminal.inkey(timeout=0):
+                pass
+
     def wait_for_any_key(self, timeout=None):
         """Wait for any key press. Returns True if a key was pressed."""
         raw_key, _ = self.read_key(timeout=timeout)

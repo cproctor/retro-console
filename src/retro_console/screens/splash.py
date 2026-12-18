@@ -45,7 +45,7 @@ class SplashScreen(Screen):
         it stops, but the splash screen remains until the user presses a key.
         """
         sound_manager = self.app.sound_manager
-        sound_manager.play("theme_song", loop=True)
+        sound_manager.play("theme_song", loop=False)
 
         # Wait up to THEME_SONG_TIMEOUT for a key; if none, stop the music
         # then wait indefinitely for the user to press something.

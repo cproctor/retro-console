@@ -47,21 +47,42 @@ class RetroConsoleApp:
         print(msg)
         self.log.info(msg, **log_kw)
 
+    def _git(self, *args, timeout=30):
+        """Run a git command in the repo; returns the CompletedProcess."""
+        return subprocess.run(["git", *args], capture_output=True, text=True, timeout=timeout)
+
     def pull_latest(self):
-        """Pull latest changes from git repository."""
+        """Fast-forward to the latest upstream commit, never creating a merge.
+
+        This device is deployed remotely, so a failed or conflicting pull must
+        never leave the working tree half-merged.  We only ever fast-forward;
+        if the histories have diverged, or the network/credentials fail, we log
+        a warning and carry on with the code already on disk.  A commit that
+        start.sh previously rolled back (recorded in ``retro.badcommit``) is
+        skipped until upstream moves on.
+        """
         self._status("Pulling latest changes...")
         try:
-            result = subprocess.run(
-                ["git", "pull"],
-                capture_output=True,
-                text=True,
-                timeout=30
-            )
+            fetch = self._git("fetch", "origin")
+            if fetch.returncode != 0:
+                self._status(f"Git fetch failed: {fetch.stderr.strip()}")
+                self.log.warning("git_fetch_failed", stderr=fetch.stderr.strip())
+                return
+
+            remote = self._git("rev-parse", "@{upstream}").stdout.strip()
+            bad = self._git("config", "--get", "retro.badcommit").stdout.strip()
+            if remote and remote == bad:
+                self._status(f"Skipping update {remote[:8]}: it failed on this device")
+                self.log.warning("git_pull_skipped_bad_commit", commit=remote)
+                return
+
+            result = self._git("merge", "--ff-only", "@{upstream}")
             if result.returncode == 0:
                 self._status(f"Git pull: {result.stdout.strip()}")
             else:
-                self._status(f"Git pull failed: {result.stderr.strip()}")
-                self.log.warning("git_pull_failed", stderr=result.stderr.strip())
+                msg = (result.stderr.strip() or result.stdout.strip())
+                self._status(f"Git pull failed (not fast-forward?): {msg}")
+                self.log.warning("git_pull_failed", stderr=msg)
         except subprocess.TimeoutExpired:
             self._status("Git pull timed out")
             self.log.warning("git_pull_timeout")
@@ -188,7 +209,7 @@ class RetroConsoleApp:
 
         if valid_games:
             self._status(f"Found {len(valid_games)} valid game(s)")
-            self.games = register_games(valid_games, self.session)
+            self.games = sorted(register_games(valid_games, self.session), key=lambda g: g.name)
         else:
             self._status("No valid games found")
             self.log.warning("no_valid_games_found")
@@ -210,7 +231,7 @@ class RetroConsoleApp:
     def refresh_games(self):
         """Refresh game data from database."""
         self.session.expire_all()
-        self.games = self.session.query(Game).all()
+        self.games = self.session.query(Game).order_by(Game.name).all()
 
     def run_debug_mode(self):
         """Run debug mode."""

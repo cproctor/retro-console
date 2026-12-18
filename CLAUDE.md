@@ -33,7 +33,7 @@ The app uses a **screen-based state machine**. `RetroConsoleApp` (`main.py`) own
 
 **Startup sequence** (inside `RetroConsoleApp.setup`):
 1. Init SQLite DB (`models.py`)
-2. Git pull + submodule update
+2. Fast-forward-only git pull (never merges; see TESTING.md for the deploy safety net)
 3. Discover games: scan `games/` subdirs → validate each `pyproject.toml` → `uv sync` in each game dir → register in DB
 4. 2-second debug-mode window
 
@@ -41,7 +41,7 @@ The app uses a **screen-based state machine**. `RetroConsoleApp` (`main.py`) own
 
 **Game execution** (`game_manager.py`):
 - Games run as subprocesses: `uv run play` in the game directory
-- Key mappings are injected as env vars: `RETRO_KEY_UP`, `RETRO_KEY_A`, etc.
+- Key mappings are injected as env vars: `RETRO_KEY_P1_UP`, `RETRO_KEY_P1_A`, `RETRO_KEY_P2_UP`, etc. (the only supported API; games must not hardcode keys)
 - A background thread tails the game's log file watching for `play <name>` lines to trigger sound effects
 - After the subprocess exits, `result.json` is read for the score
 
