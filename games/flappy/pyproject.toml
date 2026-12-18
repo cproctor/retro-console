@@ -1,0 +1,23 @@
+[project]
+name = "flappy"
+version = "1.0.0"
+description = "You're a bird, a flappy bird. The objective is to flap your wings between different height pipes and get a high score."
+authors = [{ name = "Brendan Lopez", email = "brendanlopez2626@yahoo.com" }]
+requires-python = ">=3.10,<4.0"
+license = { text = "MIT" }
+dependencies = ["retro-games==2.2.0"]
+
+[project.scripts]
+play = "flappy:main"
+
+[tool.retro]
+name = "Flappy Bird"
+author = "Brendan Lopez"
+description = "Flap between the pipes and rack up points without crashing."
+instructions = "Push the joystick up or press A to flap. Avoid the pipes and the ground."
+result_file = "result.json"
+log_file = "game.log"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

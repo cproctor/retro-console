@@ -8,7 +8,7 @@
         profile editor, and copy the Unique ID shown in the device info panel.
         If the ID is wrong, antimicrox will silently ignore this profile.
     -->
-    <uniqueID>REPLACE_WITH_P2_CONTROLLER_UNIQUE_ID</uniqueID>
+    <uniqueID>0300457e7900000006000000100100001218</uniqueID>
     <!--
         Player 2 key mapping:
           Joystick up/down/left/right → 8 / 2 / 4 / 6
